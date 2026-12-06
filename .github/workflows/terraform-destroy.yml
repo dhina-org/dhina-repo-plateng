@@ -25,11 +25,12 @@ jobs:
           tenant-id: ${{ secrets.AZURE_TENANT_ID }}
           subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
 
-      - name: Navigate to environment
-        run: cd dev    
+  
 
       - name: Terraform init
+        working-directory: dev
         run: terraform init
 
       - name: Terraform Destroy
+        working-directory: dev
         run: terraform destroy -auto-approve
